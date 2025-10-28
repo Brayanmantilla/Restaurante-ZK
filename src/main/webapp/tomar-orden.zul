@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+    <style>
+        .producto-item:hover {
+        background-color: #f0f0f0;
+        }
+        .categoria-selected {
+        background-color: #667eea !important;
+        color: white !important;
+        }
+        .btn-agregar {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 5px 15px;
+        border-radius: 4px;
+        cursor: pointer;
+        }
+        .btn-danger {
+        background-color: #F44336;
+        color: white;
+        border: none;
+        padding: 5px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        }
+    </style>
+
+    <window id="winTomarOrden"
+            apply="com.restaurant.pos.controller.TomarOrdenController"
+            title="Tomar Orden"
+            border="normal"
+            width="90%"
+            height="90%"
+            position="center"
+            closable="true">
+
+        <borderlayout>
+            <!-- Norte: Información de la mesa -->
+            <north border="none" height="60px">
+                <hbox align="center" pack="justify" width="100%"
+                      style="background: #667eea; color: white; padding: 15px;">
+                    <label id="lblMesa" value="Mesa X"
+                           style="font-size: 24px; font-weight: bold;"/>
+                    <label id="lblTotal" value="Total: $0.00"
+                           style="font-size: 20px; font-weight: bold;"/>
+                </hbox>
+            </north>
+
+            <!-- Centro: Contenido principal -->
+            <center border="none">
+                <hlayout spacing="10px" style="padding: 10px;">
+
+                    <!-- Izquierda: Categorías -->
+                    <vlayout width="200px" height="100%">
+                        <label value="Categorías"
+                               style="font-size: 18px; font-weight: bold; margin-bottom: 10px;"/>
+                        <listbox id="lstCategorias"
+                                 vflex="1"
+                                 style="border: 1px solid #ddd;">
+                            <listhead>
+                                <listheader label="Categoría"/>
+                            </listhead>
+                        </listbox>
+                    </vlayout>
+
+                    <!-- Centro: Productos -->
+                    <vlayout width="400px" height="100%">
+                        <label value="Productos"
+                               style="font-size: 18px; font-weight: bold; margin-bottom: 10px;"/>
+                        <listbox id="lstProductos"
+                                 vflex="1"
+                                 style="border: 1px solid #ddd;">
+                            <listhead>
+                                <listheader label="Producto" width="200px"/>
+                                <listheader label="Precio" width="100px"/>
+                                <listheader label="Acción" width="100px"/>
+                            </listhead>
+                        </listbox>
+                    </vlayout>
+
+                    <!-- Derecha: Carrito -->
+                    <vlayout vflex="1" hflex="1">
+                        <label value="🛒 Carrito de Compra"
+                               style="font-size: 18px; font-weight: bold; margin-bottom: 10px;"/>
+                        <listbox id="lstCarrito"
+                                 vflex="1"
+                                 style="border: 2px solid #667eea; border-radius: 8px;">
+                            <listhead>
+                                <listheader label="Producto" width="250px"/>
+                                <listheader label="Cant." width="80px" align="center"/>
+                                <listheader label="Precio" width="100px" align="right"/>
+                                <listheader label="Subtotal" width="100px" align="right"/>
+                                <listheader label="" width="50px"/>
+                            </listhead>
+                        </listbox>
+                    </vlayout>
+
+                </hlayout>
+            </center>
+
+            <!-- Sur: Botones de acción -->
+            <south border="none" height="80px">
+                <hbox align="center" pack="center" spacing="15px"
+                      style="padding: 15px; background: #f5f5f5;">
+                    <button id="btnGuardar"
+                            label="💾 Guardar Orden"
+                            width="200px"
+                            height="50px"
+                            style="background: #4CAF50; color: white; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;"/>
+                    <button id="btnCancelar"
+                            label="❌ Cancelar"
+                            width="200px"
+                            height="50px"
+                            style="background: #F44336; color: white; font-size: 16px; font-weight: bold; border: none; border-radius: 8px; cursor: pointer;"/>
+                </hbox>
+            </south>
+        </borderlayout>
+    </window>
+</zk>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zk>
+    <!-- Enable Spring integration -->
+    <listener>
+        <listener-class>org.zkoss.zkplus.spring.DelegatingVariableResolver</listener-class>
+    </listener>
+
+    <!-- System properties -->
+    <system-config>
+        <ui-factory-class>org.zkoss.zk.ui.http.SerializableUiFactory</ui-factory-class>
+    </system-config>
+
+    <!-- Library properties -->
+    <library-property>
+        <name>org.zkoss.zul.listbox.rod</name>
+        <value>true</value>
+    </library-property>
+
+    <library-property>
+        <name>org.zkoss.zul.grid.rod</name>
+        <value>true</value>
+    </library-property>
+
+    <!-- Theme -->
+    <library-property>
+        <name>org.zkoss.theme.preferred</name>
+        <value>breeze</value>
+    </library-property>
+
+    <!-- Enable client-side notifications -->
+    <client-config>
+        <error-reload>
+            <device-type>ajax</device-type>
+            <connection-type>au</connection-type>
+            <error-code>410</error-code>
+        </error-reload>
+    </client-config>
+
+    <!-- Timeout -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+</zk>
